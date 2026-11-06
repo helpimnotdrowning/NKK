@@ -160,7 +160,7 @@ public class ArtifactSocialMediaLinks {
 		get;
 		// will probably be 11 characters for the rest of time
 		// thanks, tom: https://www.youtube.com/watch?v=gocwRvLhDf8
-		set => field = CheckPostIds(value, "YouTube", "^[0-9a-z_-]{11}$");
+		set => field = CheckPostIds(value, "YouTube", "^[0-9a-zA-Z_-]{11}$");
 	}
 	
 	public IList<String>? Bluesky {
