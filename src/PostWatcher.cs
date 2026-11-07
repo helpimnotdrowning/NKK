@@ -52,7 +52,7 @@ public class PostWatcher(PostStore postStore, IOptions<PostWatcherOptions> optio
 		};
 		
 		this._debouncedUpdate = Debouncer.Debounce(
-			(Action)this.UpdateAllStores, TimeSpan.FromSeconds(1), leading: true, trailing: false
+			(Action)this.UpdateAllStores, TimeSpan.FromSeconds(1), leading: false, trailing: true
 		).Invoke;
 		
 		this._watcher.Changed += this.UpdateStore_EventWrapper;

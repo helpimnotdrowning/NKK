@@ -26,11 +26,22 @@
 		@foreach (var p in Posts) {
 			<li class="artifactindex-component">
 				<a class="artifactindex-inner" href="/museum/@p.Id.FullId" hx-boost="true">
-					<img src="/museum/@p.Id.FullId/@p.Images.First().Name" alt="@String.Join(", ", p.Tags)" />
-					@if (p.Images.Count > 1) {
+					@{
+						var cover = p.Attachments.First(a => AttachmentType.HtmlViewable.HasFlag(a.AttachmentType));
+						var src = $"/museum/{p.Id.FullId}/{cover.File.Name}";
+					}
+					@switch (cover.AttachmentType) {
+						case AttachmentType.Image:
+							<img src="@src" alt="@String.Join(", ", p.Tags)"/>
+							break;
+						case AttachmentType.Video:
+							<video loop autoplay loading="lazy" muted src="@src"/>
+							break;
+					}
+					@if (p.Attachments.Count > 1) {
 						<div class="overlay">
 							<div>
-								@p.Images.Count
+								@p.Attachments.Count
 								<img class="stack" alt="Mutliple images indicator" src="@Assets["/media/image_stack.svg"]"/>
 							</div>
 						</div>

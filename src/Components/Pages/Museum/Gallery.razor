@@ -17,13 +17,21 @@
 
 <div class="artifact-gallery">
 	@{ int i = 0; }
-	@foreach (var image in Artifact.Images) {
+	@foreach (var attachment in Artifact.Attachments
+		.Where(a => AttachmentType.HtmlViewable.HasFlag(a.AttachmentType))) {
 		<div id="artifact-holder-@i" class="artifact-holder">
 			<div class="artifact-cap">
-				<a href="@Artifact.Id.FullId/@image.Name" target="_blank" class="a-normal">@image.Name</a>
+				<a href="@Artifact.Id.FullId/@attachment.File.Name" target="_blank" class="a-normal">@attachment.File.Name</a>
 			</div>
 			<div class="artifact-image-rounder">
-				<img class="artifact-image" src="@Artifact.Id.FullId/@image.Name"/>
+				@switch (attachment.AttachmentType) {
+					case AttachmentType.Image:
+						<img class="artifact-image" src="@Artifact.Id.FullId/@attachment.File.Name"/>
+						break;
+					case AttachmentType.Video:
+						<video controls autoplay loading="lazy" muted class="artifact-image" src="@Artifact.Id.FullId/@attachment.File.Name"/>
+						break;
+				}
 			</div>
 		</div>
 		i++;

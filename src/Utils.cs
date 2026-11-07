@@ -31,6 +31,15 @@ using static Microsoft.AspNetCore.WebUtilities.ReasonPhrases;
 
 namespace NKK;
 
+public enum AttachmentType {
+	Image = 1,
+	Video = 2,
+	HtmlViewable = Image | Video,
+	Generic = 4
+}
+
+public record MimeAndType(String Mime, AttachmentType AttachmentType);
+
 public static class Utils {
 	private static readonly HtmlSettings HtmlSettings = new() {
 		RemoveComments = false,
@@ -66,6 +75,18 @@ public static class Utils {
 		MinifyCssAttributes = false,
 	};
 
+	public static readonly Dictionary<String, MimeAndType> ServableFileTypes = new(StringComparer.OrdinalIgnoreCase) {
+		{ ".png", new("image/png", AttachmentType.Image) },
+		{ ".jpg", new("image/jpeg", AttachmentType.Image) },
+		{ ".jpeg", new("image/jpeg", AttachmentType.Image) },
+		{ ".md", new("text/markdown", AttachmentType.Generic) },
+		{ ".webp", new("image/webp", AttachmentType.Image) },
+		{ ".gif", new("image/gif", AttachmentType.Image) },
+		{ ".mp4", new("application/mp4", AttachmentType.Video) },
+		{ ".pdf", new("application/pdf", AttachmentType.Generic) },
+		{ ".odp", new("application/vnd.oasis.opendocument.presentation", AttachmentType.Generic) }
+	};
+	
 	public static String OptimizeHtml(String html) {
 		return Uglify.Html(html, HtmlSettings).Code ?? String.Empty;
 	}

@@ -170,12 +170,8 @@ app.UseRouting();
 app.UseAntiforgery();
 
 var postValidAccompanyingTypes = new FileExtensionContentTypeProvider(
-	new Dictionary<String, String>(StringComparer.OrdinalIgnoreCase) {
-		{ ".png", "image/png" },
-		{ ".jpg", "image/jpeg" },
-		{ ".jpeg", "image/jpeg" },
-		{ ".md", "text/markdown" },
-});
+	Utils.ServableFileTypes.ToDictionary(kv => kv.Key, kv => kv.Value.Mime)
+);
 
 Action<StaticFileResponseContext> set_nhndContentLength = (context) => 
 	context.Context.Items["nhnd_Content-Length"] = context.File.Length;

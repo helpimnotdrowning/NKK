@@ -22,6 +22,8 @@ using static NKK.Utils;
 
 namespace NKK;
 
+public record FileAndType(FileInfo File, AttachmentType AttachmentType);
+
 public class PostId : IComparable {
 	public required String FullId;
 	public required int NumericId;
@@ -197,8 +199,6 @@ public class ArtifactPayloadJson {
 }
 
 public sealed class ArtifactPayload : IPostPayload {
-	private static readonly String[] ImageExtensions = [ ".gif", ".jpg", ".jpeg", ".png", ".webp" ];
-	
 	public static String PathFragment => "Museum";
 	public static String PostFile => "artifact.md";
 	public static Type JsonTarget => typeof(ArtifactPayloadJson);
@@ -207,10 +207,13 @@ public sealed class ArtifactPayload : IPostPayload {
 		get;
 		set {
 			field = value;
-			this.Images = value.EnumerateFiles()
-				.Where(f => ImageExtensions.Contains(f.Extension))
+			this.Attachments = value.EnumerateFiles()
+				.Where(f => ServableFileTypes.ContainsKey(f.Extension))
+				.Where(f => f.Name != PostFile)
 				.OrderBy(f => f.Name)
+				.Select(f => new FileAndType(f, ServableFileTypes[f.Extension].AttachmentType))
 				.ToList();
+			
 		}
 	}
 
@@ -221,7 +224,7 @@ public sealed class ArtifactPayload : IPostPayload {
 	
 	public IList<String> Tags { get; set; }
 	public ArtifactSocialMediaLinks Links { get; set; }
-	public IList<FileInfo> Images { get; set; }
+	public IList<FileAndType> Attachments { get; set; }
 
 	public void LoadJson(dynamic json) {
 		this.Title = json.Title;
