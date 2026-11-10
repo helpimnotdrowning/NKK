@@ -180,8 +180,8 @@ app.UseStaticFiles(new StaticFileOptions {
 	OnPrepareResponse = set_nhndContentLength,
 });
 app.UseStaticFiles(new StaticFileOptions {
-	FileProvider = new PhysicalFileProvider(Path.Combine(allPostsRoot.FullName, SayingPayload.PathFragment)),
-	RequestPath = "/sayings",
+	FileProvider = new PhysicalFileProvider(Path.Combine(allPostsRoot.FullName, BlogPayload.PathFragment)),
+	RequestPath = "/blog",
 	ServeUnknownFileTypes = false,
 	ContentTypeProvider = postValidAccompanyingTypes,
 	OnPrepareResponse = set_nhndContentLength,
@@ -192,6 +192,17 @@ app.UseStaticFiles(new StaticFileOptions {
 	ServeUnknownFileTypes = false,
 	ContentTypeProvider = postValidAccompanyingTypes,
 	OnPrepareResponse = set_nhndContentLength,
+});
+
+// 308 any old /sayings to /blog
+app.Use(async (context, next) => {
+	if (context.Request.Path.StartsWithSegments("/sayings", out _, out var remaining)) {
+		context.Response.Headers.Location = $"/blog{remaining}{context.Request.QueryString}";
+		context.Response.StatusCode = StatusCodes.Status308PermanentRedirect;
+		return;
+	}
+	
+	await next(context);
 });
 
 // this wraps the last mapper-thing ALWAYS to intercept 404s after all resolutions fail

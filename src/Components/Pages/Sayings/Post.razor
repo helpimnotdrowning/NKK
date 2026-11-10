@@ -15,24 +15,24 @@
 	along with NKK. If not, see <http://www.gnu.org/licenses/>.
 *@
 
-@page "/sayings/{FullId}"
+@page "/blog/{FullId}"
 @using FluentResults
 @inject PostStore PostStore
 
-<AppTitle>@SayingData.Title</AppTitle>
+<AppTitle>@BlogData.Title</AppTitle>
 <UsePrism/>
 
-<Markdown Content="@SayingData.GetMarkdown()" hx-disable></Markdown>
+<Markdown Content="@BlogData.GetMarkdown()" hx-disable></Markdown>
 
 @code {
 	[Parameter]
 	public required String FullId { get; set; }
 
 	private Result<PostId> IdBundle => PostId.From(FullId);
-	private SayingPayload SayingData => PostStore.Get<SayingPayload>(IdBundle.Value)!;
+	private BlogPayload BlogData => PostStore.Get<BlogPayload>(IdBundle.Value)!;
 
 	protected override void OnInitialized() {
-		if (IdBundle.IsFailed || SayingData == null)
+		if (IdBundle.IsFailed || BlogData == null)
 			throw new StatusCodeException(404);
 		
 		base.OnInitialized();

@@ -113,16 +113,16 @@ public interface IPostPayload  {
 	public String GetMarkdown();
 }
 
-public class SayingPayloadJson {
+public class BlogPayloadJson {
 	public required String Title { get; set; }
 	public required String Description { get; set; }
 	public required DateTime Created { get; set; }
 }
 
-public sealed class SayingPayload : IPostPayload {
-	public static String PathFragment => "Sayings";
+public sealed class BlogPayload : IPostPayload {
+	public static String PathFragment => "Blog";
 	public static String PostFile => "post.md";
-	public static Type JsonTarget => typeof(SayingPayloadJson);
+	public static Type JsonTarget => typeof(BlogPayloadJson);
 	
 	public DirectoryInfo PostDirectory { get; set; }
 	public PostId Id { get; set; }

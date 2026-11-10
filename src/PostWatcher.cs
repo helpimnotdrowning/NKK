@@ -169,7 +169,7 @@ public class PostWatcher(PostStore postStore, IOptions<PostWatcherOptions> optio
 	}
 	
 	private void UpdateAllStores() {
-		this.UpdateStore<SayingPayload>();
+		this.UpdateStore<BlogPayload>();
 		this.UpdateStore<ArtifactPayload>();
 	}
 }
