@@ -20,6 +20,7 @@ using System.IO.Compression;
 using System.Text;
 
 using Microsoft.AspNetCore.ResponseCompression;
+using Microsoft.AspNetCore.Rewrite;
 using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.Extensions.FileProviders;
 using Serilog;
@@ -52,6 +53,7 @@ Log.Logger = new LoggerConfiguration()
 	.MinimumLevel.Override("Microsoft.AspNetCore.Mvc", LogEventLevel.Warning)
 	.MinimumLevel.Override("Microsoft.AspNetCore.Routing", LogEventLevel.Warning)
 	.MinimumLevel.Override("Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware", LogEventLevel.Warning)
+	.MinimumLevel.Override("Microsoft.AspNetCore.Rewrite.RewriteMiddleware", LogEventLevel.Warning)
 	// .MinimumLevel.Override("Tailwind", LogEventLevel.Debug)
 	.Enrich.FromLogContext()
 	.WriteTo.Console(new ExpressionTemplate(
@@ -166,6 +168,10 @@ app.Use(async (context, next) => {
 	}
 });
 
+// migration: rename /sayings to /blog
+app.UseRewriter(new RewriteOptions()
+	.AddRedirect("^sayings/(.*)", "blog/$1", 308));
+
 app.UseRouting();
 app.UseAntiforgery();
 
@@ -192,17 +198,6 @@ app.UseStaticFiles(new StaticFileOptions {
 	ServeUnknownFileTypes = false,
 	ContentTypeProvider = postValidAccompanyingTypes,
 	OnPrepareResponse = set_nhndContentLength,
-});
-
-// 308 any old /sayings to /blog
-app.Use(async (context, next) => {
-	if (context.Request.Path.StartsWithSegments("/sayings", out _, out var remaining)) {
-		context.Response.Headers.Location = $"/blog{remaining}{context.Request.QueryString}";
-		context.Response.StatusCode = StatusCodes.Status308PermanentRedirect;
-		return;
-	}
-	
-	await next(context);
 });
 
 // this wraps the last mapper-thing ALWAYS to intercept 404s after all resolutions fail
