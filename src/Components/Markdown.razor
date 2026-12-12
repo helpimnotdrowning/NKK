@@ -21,7 +21,7 @@
 @if (StripOuter) {
 	@( (MarkupString)RenderHtml() )
 } else {
-	<div @attributes="ExtraAttributes" class="@( UseTypographyStyle ? "tx" : "" ) @( ExtraAttributes?.GetValueOrDefault("class", "") )">
+	<div @attributes="ExtraAttributes" class="@( UseTypographyStyle ? "tx" : null ) @( ExtraAttributes?.GetValueOrDefault("class", null) )">
 		@( (MarkupString)RenderHtml() )
 	</div>
 }

@@ -16,32 +16,22 @@
 *@
 
 <div id="nav-sticky-check" class="h-0 w-full"/>
-<nav class="n-box mt-2! w-full sticky top-4 z-99" on-init="@_nav__on_init" hx-preserve="true">
-	<div>
-		@* maybe make this a list... *@
-		<div class="float-left flex gap-4">
-			<a hx-boost="true" href="/">Home</a>
-			<a hx-boost="true" href="/blog">Posts</a>
-			<a hx-boost="true" href="/museum">Museum</a>
-		</div>
-		<div class="float-right">
-			@* todo read from assembly info like Utatane *@
-			<a
-				class="text-blue-600 underline"
-				href="https://tangled.sh/helpimnotdrowning.net/NKK"
-				target="_blank">
-				running helpimnotdrowning/NKK
-			</a>
-		</div>
+<nav class="n-box text-sm p-2 mt-2! sticky top-4 z-99" on-init="@_nav__on_init" hx-preserve="true">
+	<div class="justify-around flex *:no-underline!">
+		<a hx-boost="true" href="/">Home</a>
+		<a hx-boost="true" href="/blog">Posts</a>
+		<a hx-boost="true" href="/museum">Museum</a>
 	</div>
 </nav>
 
 @code {
 
+	// lang=js
 	private readonly String _nav__on_init = @"
 	var check = $('#nav-sticky-check');
 	var nav = $(this)
 
+	// TODO handle nicely when prefers-reduced-motion
 	const ob = new IntersectionObserver(entries => entries.forEach(entry =>
 		nav.toggleClass('but-wider', !entry.isIntersecting)
 	), { threshold: [0] });

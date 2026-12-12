@@ -21,14 +21,14 @@
 
 <AppTitle>Museum</AppTitle>
 
-<div class="n-box clear-n-box">
+<div class="clear-n-box">
 	<ul class="artifactindex-holder">
 		@foreach (var p in Posts) {
 			<li class="artifactindex-component">
-				<a class="artifactindex-inner" href="/museum/@p.Id.FullId" hx-boost="true">
+				<a class="artifactindex-inner" href="/museum/@p.Id.Full" hx-boost="true">
 					@{
-						var cover = p.Attachments.First(a => AttachmentType.HtmlViewable.HasFlag(a.AttachmentType));
-						var src = $"/museum/{p.Id.FullId}/{cover.File.Name}";
+						var cover = p.Media.First();
+						var src = $"/museum/{p.Id.Full}/{cover.File.Name}";
 					}
 					@switch (cover.AttachmentType) {
 						case AttachmentType.Image:
@@ -38,10 +38,11 @@
 							<video loop autoplay loading="lazy" muted src="@src"/>
 							break;
 					}
-					@if (p.Attachments.Count > 1) {
+					@* TODO add counter for attachments as well *@
+					@if (p.Media.Count() > 1) {
 						<div class="overlay">
 							<div>
-								@p.Attachments.Count
+								@p.Media.Count()
 								<img class="stack" alt="Mutliple images indicator" src="@Assets["/media/image_stack.svg"]"/>
 							</div>
 						</div>
@@ -54,10 +55,10 @@
 </div>
 
 @code {
-	public required IEnumerable<ArtifactPayload> Posts;
+	public required IEnumerable<ArtifactMeta> Posts;
 	
 	protected override Task OnInitializedAsync() {
-		Posts = PostStore.GetAll<ArtifactPayload>().OrderByDescending(p => p.Id.NumericId);
+		Posts = PostStore.GetAll<ArtifactMeta>().OrderByDescending(p => p.Id.Numeric);
 		
 		return base.OnInitializedAsync();
 	}

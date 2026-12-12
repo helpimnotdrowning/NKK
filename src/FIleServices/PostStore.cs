@@ -17,10 +17,10 @@
 
 using System.Collections.Concurrent;
 
-namespace NKK;
+namespace NKK.FileServices;
 
 public class PostStore {
-	// dict by Type (T : IPostPayload) to another dict
+	// dict by Type (T : IPostMeta) to another dict
 	// *that* dict is of string (post fullId's) to instances of the aforementioned T
 	private readonly ConcurrentDictionary<Type, ConcurrentDictionary<String, Object>> _posts = new();
 	
@@ -28,12 +28,12 @@ public class PostStore {
 	///		Get all posts of a certain type
 	/// </summary>
 	/// <typeparam name="T">
-	///		Implementor of <see cref="IPostPayload"/>
+	///		Implementor of <see cref="IPostMeta"/>
 	///	</typeparam>
 	/// <returns>
 	///		<see cref="IEnumerable"/> of posts
 	/// </returns>
-	public IEnumerable<T> GetAll<T>() where T : class, IPostPayload {
+	public IEnumerable<T> GetAll<T>() where T : class, IPostMeta {
 		if (!this._posts.ContainsKey(typeof(T)))
 			return [];
 		
@@ -47,38 +47,41 @@ public class PostStore {
 	///		Full match for some post's <see cref="PostId"/>
 	/// </param>
 	/// <typeparam name="T">
-	///		Implementor of <see cref="IPostPayload"/>
+	///		Implementor of <see cref="IPostMeta"/>
 	/// </typeparam>
 	/// <returns>
 	///		Corresponding post if found, or null
 	/// </returns>
-	public T? Get<T>(PostId id) where T : class, IPostPayload {
+	public T? Get<T>(PostId id) where T : class, IPostMeta {
+		// null if no T in upper dict
 		if (!this._posts.ContainsKey(typeof(T)))
 			return null;
 		
-		if (!this._posts[typeof(T)].TryGetValue(id.FullId, out var post))
+		// null if no corresponding post in lower dict
+		if (!this._posts[typeof(T)].TryGetValue(id.Full, out var post))
 			return null;
 		
 		return (T)post;
 	}
 	
 	/// <summary>
-	///		Add (or update) a post in the store by <see cref="PostId.FullId"/>
+	///		Add (or update) a post in the store by <see cref="PostId.Full"/>
 	/// </summary>
 	/// <param name="id">
 	///		ID bundle. Updates only on full match, otherwise adds
 	/// </param>
 	/// <param name="post">
-	///		IPostPayload to add/update
+	///		IPostMeta to add/update
 	/// </param>
 	/// <typeparam name="T">
-	///		Implementor of <see cref="IPostPayload"/>
+	///		Implementor of <see cref="IPostMeta"/>
 	/// </typeparam>
-	public void AddOrUpdate<T>(PostId id, T post) where T : class, IPostPayload {
+	public void AddOrUpdate<T>(PostId id, T post) where T : class, IPostMeta {
+		// create lower dict if it doesn't exist 
 		if (!this._posts.ContainsKey(typeof(T)))
 			this._posts[typeof(T)] = new ConcurrentDictionary<String, Object>();
 		
-		this._posts[typeof(T)][id.FullId] = post;
+		this._posts[typeof(T)][id.Full] = post;
 	}
 	
 	/// <summary>
@@ -89,10 +92,10 @@ public class PostStore {
 	///		this method does not error if there is no such post by that ID.
 	/// </param>
 	/// <typeparam name="T">
-	///		Implementor of <see cref="IPostPayload"/>
+	///		Implementor of <see cref="IPostMeta"/>
 	/// </typeparam>
-	public void Remove<T>(PostId id) where T : class, IPostPayload {
+	public void Remove<T>(PostId id) where T : class, IPostMeta {
 		if (this._posts.ContainsKey(typeof(T)))
-			this._posts[typeof(T)].Remove(id.FullId, out _);
+			this._posts[typeof(T)].Remove(id.Full, out _);
 	}
 }

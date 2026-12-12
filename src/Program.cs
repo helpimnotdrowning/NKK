@@ -24,19 +24,20 @@ using Microsoft.AspNetCore.Rewrite;
 using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.Extensions.FileProviders;
 using Serilog;
-
-using NKK;
-using NKK.Components;
 using Serilog.Events;
 using Serilog.Templates;
 using Serilog.Templates.Themes;
+
+using NKK;
+using NKK.FileServices;
+using NKK.Components;
 
 #if DEBUG
 using Tailwind;
 #endif
 
-var allPostsRoot = new DirectoryInfo(Environment.GetEnvironmentVariable("ALL_POSTS_ROOT")
-	?? throw new ArgumentException("env:ALL_POSTS_ROOT is unset!"));
+var allPostsRoot = Utils.CONFIG_ROOT.GetDirectories("Posts")[0];
+var splashesTxt = Utils.CONFIG_ROOT.GetFiles("splashes.txt")[0];
 
 var builder = WebApplication.CreateBuilder(new WebApplicationOptions() {
 	Args = args,
@@ -48,7 +49,7 @@ Log.Logger = new LoggerConfiguration()
 	// .MinimumLevel.Debug()
 	.MinimumLevel.Information()
 	.MinimumLevel.Override("NKK", LogEventLevel.Debug)
-	// .MinimumLevel.Override("NKK.PostWatcher", LogEventLevel.Debug)
+	// .MinimumLevel.Override("NKK.FileServices.PostWatcher", LogEventLevel.Information)
 	.MinimumLevel.Override("Microsoft.AspNetCore.Hosting", LogEventLevel.Warning)
 	.MinimumLevel.Override("Microsoft.AspNetCore.Mvc", LogEventLevel.Warning)
 	.MinimumLevel.Override("Microsoft.AspNetCore.Routing", LogEventLevel.Warning)
@@ -87,6 +88,13 @@ builder.Services.Configure<PostWatcherOptions>(opts => {
 	opts.AllPostsRoot = allPostsRoot;
 });
 builder.Services.AddHostedService<PostWatcher>();
+
+builder.Services.AddSingleton<SplashStore>();
+builder.Services.Configure<SplashWatcherOptions>(opts => {
+	opts.SplashesTxt = splashesTxt;
+});
+builder.Services.AddHostedService<SplashWatcher>();
+
 builder.Services.AddScoped<HeadAccumulator>();
 
 #if DEBUG
@@ -186,14 +194,14 @@ app.UseStaticFiles(new StaticFileOptions {
 	OnPrepareResponse = set_nhndContentLength,
 });
 app.UseStaticFiles(new StaticFileOptions {
-	FileProvider = new PhysicalFileProvider(Path.Combine(allPostsRoot.FullName, BlogPayload.PathFragment)),
+	FileProvider = new PhysicalFileProvider(Path.Combine(allPostsRoot.FullName, BlogMeta.PathFragment)),
 	RequestPath = "/blog",
 	ServeUnknownFileTypes = false,
 	ContentTypeProvider = postValidAccompanyingTypes,
 	OnPrepareResponse = set_nhndContentLength,
 });
 app.UseStaticFiles(new StaticFileOptions {
-	FileProvider = new PhysicalFileProvider(Path.Combine(allPostsRoot.FullName, ArtifactPayload.PathFragment)),
+	FileProvider = new PhysicalFileProvider(Path.Combine(allPostsRoot.FullName, ArtifactMeta.PathFragment)),
 	RequestPath = "/museum",
 	ServeUnknownFileTypes = false,
 	ContentTypeProvider = postValidAccompanyingTypes,

@@ -24,10 +24,10 @@ namespace NKK;
 
 public record FileAndType(FileInfo File, AttachmentType AttachmentType);
 
-public class PostId : IComparable {
-	public required String FullId;
-	public required int NumericId;
-	public required String TitleId;
+public record PostId : IComparable {
+	public required String Full;
+	public required int Numeric;
+	public required String Title;
 	
 	/// <summary>
 	///		Parse FullId into a PostId
@@ -49,39 +49,41 @@ public class PostId : IComparable {
 				$"ID for post '{fullId}' could not be parsed", fullId));
 		
 		return new PostId {
-			FullId = fullId,
-			NumericId = numericId,
-			TitleId = ids[1],
+			Full = fullId,
+			Numeric = numericId,
+			Title = ids[1],
 		};
 	}
 	
 	public Int32 CompareTo(Object? obj) {
-		if (obj == null || obj.GetType() != typeof(PostId)) return 1;
+		if (obj == null || obj.GetType() != typeof(PostId))
+			return 1;
 		
-		return this.NumericId.CompareTo( ((PostId)obj).NumericId );
+		return this.Numeric.CompareTo( ((PostId)obj).Numeric );
 	}
 
 	public override String ToString() {
-		return this.FullId;
+		return this.Full;
 	}
 }
 
-public interface IPostPayload  {
+public interface IPostMeta {
 	/// <summary>
-	///		Name of directory under ALL_POSTS_ROOT where all posts of this type live
+	///		Name of directory under CONFIG_ROOT/posts where all posts of this type live
 	/// </summary>
 	public static abstract String PathFragment { get; }
 	/// <summary>
 	///		Name of post base Markdown file (ie post.md) under post directory
 	/// </summary>
-	public static abstract String PostFile { get; }
+	public static abstract String ContentFilename { get; }
+	public static abstract String MetaFilename { get; }
 	/// <summary>
-	///		Type that maps to all properties of the postfile's JSON payload
+	///		Type that maps to all properties of the postfile's meta file
 	/// </summary>
-	public static abstract Type JsonTarget { get; }
+	public static abstract Type MetaFileTarget { get; }
 	
 	/// <summary>
-	///		Post directory (contains <see cref="PostFile"/> file)
+	///		Post directory (contains <see cref="ContentFilename"/> file)
 	/// </summary>
 	public DirectoryInfo PostDirectory { get; set; }
 	/// <summary>
@@ -89,11 +91,11 @@ public interface IPostPayload  {
 	/// </summary>
 	public PostId Id { get; set; }
 	/// <summary>
-	///		Post title (from JSON)
+	///		Post title (from metadata)
 	/// </summary>
 	public String Title { get; set; }
 	/// <summary>
-	///		Post creation date (from JSON)
+	///		Post creation date (from metadata)
 	/// </summary>
 	public DateTime Created { get; set; }
 	/// <summary>
@@ -103,26 +105,27 @@ public interface IPostPayload  {
 	public DateTime PostFileLastModified { get; set; }
 	
 	/// <summary>
-	///		Loads information from deserialized JSON
+	///		Loads information from deserialized metafile
 	/// </summary>
 	/// <param name="json">
-	///		Object of type <see cref="JsonTarget"/>
+	///		Object of type <see cref="MetaFileTarget"/>
 	/// </param>
 	public void LoadJson(dynamic json);
 	
 	public String GetMarkdown();
 }
 
-public class BlogPayloadJson {
+public record BlogMetaFile {
 	public required String Title { get; set; }
 	public required String Description { get; set; }
 	public required DateTime Created { get; set; }
 }
 
-public sealed class BlogPayload : IPostPayload {
+public sealed record BlogMeta : IPostMeta {
 	public static String PathFragment => "Blog";
-	public static String PostFile => "post.md";
-	public static Type JsonTarget => typeof(BlogPayloadJson);
+	public static String MetaFilename => "post.meta.json";
+	public static String ContentFilename => "post.md";
+	public static Type MetaFileTarget => typeof(BlogMetaFile);
 	
 	public DirectoryInfo PostDirectory { get; set; }
 	public PostId Id { get; set; }
@@ -143,7 +146,7 @@ public sealed class BlogPayload : IPostPayload {
 	}
 }
 
-public class ArtifactSocialMediaLinks {
+public record ArtifactSocialMediaLinks {
 	public IList<String>? Twitter {
 		get;
 		// first twttr post has an id of 20 (two characters, and the length only grows
@@ -180,9 +183,9 @@ public class ArtifactSocialMediaLinks {
 		if (idList == null)
 			return idList;
 		
-		if (idList.Any(x => {
-			badId = x;
-			return String.IsNullOrWhiteSpace(x) || !Regex.IsMatch(x, regex);
+		if (idList.Any(id => {
+			badId = id;
+			return String.IsNullOrWhiteSpace(id) || !Regex.IsMatch(id, regex);
 		})) {
 			throw new ArgumentException($"Invalid {siteName} post ID \"{badId}\"");
 		}
@@ -191,31 +194,22 @@ public class ArtifactSocialMediaLinks {
 	}
 }
 
-public class ArtifactPayloadJson {
+public record ArtifactMetaFile {
 	public required String Title { get; set; }
 	public required DateTime Created { get; set; }
 	public String[] Tags { get; set; }
 	public ArtifactSocialMediaLinks Links { get; set; }
+	public IEnumerable<String>? Media { get; set; }
+	public IEnumerable<String>? Attachments { get; set; }
 }
 
-public sealed class ArtifactPayload : IPostPayload {
+public sealed record ArtifactMeta : IPostMeta {
 	public static String PathFragment => "Museum";
-	public static String PostFile => "artifact.md";
-	public static Type JsonTarget => typeof(ArtifactPayloadJson);
+	public static String MetaFilename => "artifact.meta.json";
+	public static String ContentFilename => "artifact.md";
+	public static Type MetaFileTarget => typeof(ArtifactMetaFile);
 
-	public DirectoryInfo PostDirectory {
-		get;
-		set {
-			field = value;
-			this.Attachments = value.EnumerateFiles()
-				.Where(f => ServableFileTypes.ContainsKey(f.Extension))
-				.Where(f => f.Name != PostFile)
-				.OrderBy(f => f.Name)
-				.Select(f => new FileAndType(f, ServableFileTypes[f.Extension].AttachmentType))
-				.ToList();
-			
-		}
-	}
+	public DirectoryInfo PostDirectory { get; set; }
 
 	public PostId Id { get; set; }
 	public String Title { get; set; }
@@ -224,13 +218,54 @@ public sealed class ArtifactPayload : IPostPayload {
 	
 	public IList<String> Tags { get; set; }
 	public ArtifactSocialMediaLinks Links { get; set; }
-	public IList<FileAndType> Attachments { get; set; }
+	public IEnumerable<FileAndType> Media { get; set; }
+	public IEnumerable<FileAndType> Attachments { get; set; }
+
+	private record EntryFileTuple(String Entry, FileInfo File);
 
 	public void LoadJson(dynamic json) {
-		this.Title = json.Title;
-		this.Created = json.Created;
-		this.Tags = json.Tags;
-		this.Links = json.Links;
+		ArtifactMetaFile metafile = (ArtifactMetaFile)json;
+
+		this.Title = metafile.Title;
+		this.Created = metafile.Created;
+		this.Tags = metafile.Tags;
+		this.Links = metafile.Links;
+
+		if (metafile.Media != null)
+			this.Media = metafile.Media
+				.Select(entry => CheckTuple(entry, "Attachment"))
+				.Select(ef => new { Entry = ef.Entry, Ft = ToFileAndType(ef) })
+				.Select(tuple => {
+					if (!tuple.Ft.AttachmentType.IsViewable())
+						throw new ArgumentException($"Media file is not HtmlViewable: '{tuple.Entry}' for {this.Id}");
+
+					return tuple.Ft;
+				});
+		else
+			this.Media = [];
+
+		if (metafile.Attachments != null)
+			this.Attachments = metafile.Attachments
+				.Select(entry => CheckTuple(entry, "Attachment"))
+				.Select(ToFileAndType);
+		else
+			this.Attachments = [];
+
+		return;
+
+		EntryFileTuple CheckTuple(String entry, String label) {
+			var file = new FileInfo($"{this.PostDirectory}/{entry}");
+			
+			if (!file.Exists)
+				throw new FileNotFoundException($"{label} file does not exist: '{entry}' for {this.Id}");
+			
+			if (!file.FullName.StartsWith($"{this.PostDirectory.FullName}/"))
+				throw new ArgumentException($"{label} file resolves to outside artifact directory: '{file}' for {this.Id}");
+
+			return new ( entry, file );
+		}
+		
+		FileAndType ToFileAndType(EntryFileTuple ef) => new (ef.File, ServableFileTypes[ef.File.Extension].AttachmentType);
 	}
 	
 	public String GetMarkdown() {

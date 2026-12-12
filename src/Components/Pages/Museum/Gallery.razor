@@ -17,19 +17,18 @@
 
 <div class="artifact-gallery">
 	@{ int i = 0; }
-	@foreach (var attachment in Artifact.Attachments
-		.Where(a => AttachmentType.HtmlViewable.HasFlag(a.AttachmentType))) {
+	@foreach (var media in Artifact.Media) {
 		<div id="artifact-holder-@i" class="artifact-holder">
 			<div class="artifact-cap">
-				<a href="@Artifact.Id.FullId/@attachment.File.Name" target="_blank" class="a-normal">@attachment.File.Name</a>
+				<a href="@Artifact.Id.Full/@media.File.Name" target="_blank" class="a-normal">@media.File.Name</a>
 			</div>
 			<div class="artifact-image-rounder">
-				@switch (attachment.AttachmentType) {
+				@switch (media.AttachmentType) {
 					case AttachmentType.Image:
-						<img class="artifact-image" src="@Artifact.Id.FullId/@attachment.File.Name"/>
+						<img class="artifact-image" src="@Artifact.Id.Full/@media.File.Name"/>
 						break;
 					case AttachmentType.Video:
-						<video controls autoplay loading="lazy" muted class="artifact-image" src="@Artifact.Id.FullId/@attachment.File.Name"/>
+						<video controls autoplay loading="lazy" muted class="artifact-image" src="@Artifact.Id.Full/@media.File.Name"/>
 						break;
 				}
 			</div>
@@ -40,5 +39,5 @@
 
 @code {
 	[Parameter]
-	public required ArtifactPayload Artifact { get; set; }
+	public required ArtifactMeta Artifact { get; set; }
 }

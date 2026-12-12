@@ -22,7 +22,7 @@
 
 <AppTitle>@ArtifactData.Title</AppTitle>
 
-<figure class="n-box">
+<figure class="clear-n-box">
 	<Gallery Artifact="@ArtifactData" />
 </figure>
 
@@ -43,7 +43,7 @@
 	public required String FullId { get; set; }
 
 	private Result<PostId> IdBundle => PostId.From(FullId);
-	private ArtifactPayload ArtifactData => PostStore.Get<ArtifactPayload>(IdBundle.Value)!;
+	private ArtifactMeta ArtifactData => PostStore.Get<ArtifactMeta>(IdBundle.Value)!;
 	
 	protected override Task OnInitializedAsync() {
 		if (IdBundle.IsFailed || ArtifactData == null)
