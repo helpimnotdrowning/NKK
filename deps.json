@@ -11,8 +11,8 @@
   },
   {
     "pname": "Markdig",
-    "version": "1.3.2",
-    "hash": "sha256-rlIUsV0QBtkdXHsWvJAREQr5XYNQWOGKMOgOKMJ48Zo="
+    "version": "1.6.0",
+    "hash": "sha256-WkFmiIGyhqpTGtN7XJ1MiL9o2l3xzsnxKPT84I5RC7I="
   },
   {
     "pname": "Microsoft.AspNetCore.SpaServices.Extensions",
@@ -20,64 +20,144 @@
     "hash": "sha256-Nbuvy4y3c53uMnq9N0zdq31x8xRfUmUbpquJ72dPYtQ="
   },
   {
+    "pname": "Microsoft.Extensions.Configuration",
+    "version": "11.0.0",
+    "hash": "sha256-671tFJZwfnbsh+9TZh1lQW6T0VK7rwr9xuEluQVu6i8="
+  },
+  {
+    "pname": "Microsoft.Extensions.Configuration.Abstractions",
+    "version": "11.0.0",
+    "hash": "sha256-QI6W7Q7AGcnKVO8rMMesnekebcBmKMVoHSqXYcGL2Fs="
+  },
+  {
+    "pname": "Microsoft.Extensions.Configuration.Binder",
+    "version": "11.0.0",
+    "hash": "sha256-JkEtdLlcdP1W95Zp1G+UGFg0X0yvGrmx24pCpraMLck="
+  },
+  {
+    "pname": "Microsoft.Extensions.DependencyInjection",
+    "version": "11.0.0",
+    "hash": "sha256-TFlRVeUCPzcEZH2wYWZdvZNUxO3QmIP3dI7BnyRDY/U="
+  },
+  {
+    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "version": "11.0.0",
+    "hash": "sha256-K7m6RKsAPGR7Mj4simMrLi7VTXNTRjQOHqd4fq838nA="
+  },
+  {
     "pname": "Microsoft.Extensions.DependencyModel",
-    "version": "10.0.0",
-    "hash": "sha256-oCcIjmwH8H0n9bT3wQBWdotMvYuoiazfiKrXAs2bLiI="
+    "version": "11.0.0",
+    "hash": "sha256-vWDTHBJrPPM89Hs5HduvSy3Y5BxJPpLvvJDvWXaHRkM="
+  },
+  {
+    "pname": "Microsoft.Extensions.Diagnostics.Abstractions",
+    "version": "11.0.0",
+    "hash": "sha256-XXLmHaijiL8ZXGzl7Kjn8AYfQ8hnqdOiKVImROnwNWU="
+  },
+  {
+    "pname": "Microsoft.Extensions.FileProviders.Abstractions",
+    "version": "11.0.0",
+    "hash": "sha256-1ZoOQy8EWgSpHWMhnFps+aFcLmj2ClOjWpfSDLxFi4Q="
+  },
+  {
+    "pname": "Microsoft.Extensions.Hosting.Abstractions",
+    "version": "11.0.0",
+    "hash": "sha256-CAvk//caLtN9+Lp6JZA91fulnasrvrcOhNZqgoBYw2E="
+  },
+  {
+    "pname": "Microsoft.Extensions.Logging",
+    "version": "11.0.0",
+    "hash": "sha256-oT1Vzv1rJXi4xcQNWdjtp7g4xukeA/n7utd1pjFFhto="
+  },
+  {
+    "pname": "Microsoft.Extensions.Logging.Abstractions",
+    "version": "11.0.0",
+    "hash": "sha256-i/LiRISAIagVAuNC164oL2DwTJ1XqMTi6lIZKTlB/HE="
+  },
+  {
+    "pname": "Microsoft.Extensions.Options",
+    "version": "11.0.0",
+    "hash": "sha256-vzIRLnhnaLpu0H9KhN7SzoHZ0xbjwPVqSU9PdeH2GKU="
+  },
+  {
+    "pname": "Microsoft.Extensions.Primitives",
+    "version": "11.0.0",
+    "hash": "sha256-mlDTa1dSIt73IcNrq66s4rCvb2AHZx+uDskAilraORM="
   },
   {
     "pname": "NUglify",
-    "version": "1.21.17",
-    "hash": "sha256-TBDyH+iW+Rn7QqpXPVFC3YdQC2Ml2BL1geXgHQ9jCH4="
+    "version": "1.24.1",
+    "hash": "sha256-HaESY0Mgaz5IWY9qwP96nn7j46kORioEob2XnKhzFbk="
   },
   {
     "pname": "Serilog",
-    "version": "4.3.0",
-    "hash": "sha256-jyIy4BjsyFXge3aO4GRFAdnX4/rz1MHfBkBDIpCDsTw="
+    "version": "4.4.2",
+    "hash": "sha256-PRJF4Cs+BwjuNDGCATXFXcnFv5Dk2fBh8E+q2eQ/4l0="
   },
   {
     "pname": "Serilog.AspNetCore",
-    "version": "10.0.0",
-    "hash": "sha256-z7dY6pY2Kkns20mpzZN2GOfV172gDWpamKDXHyLhEJs="
+    "version": "11.0.1",
+    "hash": "sha256-rOxW+7aX4zLCNq6riteUBDINKB3wCJegR8n757AQFMU="
   },
   {
     "pname": "Serilog.Expressions",
-    "version": "5.0.0",
-    "hash": "sha256-xpAT8U0pzTvRGa/qBd2M3YOQDD1xgAHCMVN9NEz0L4E="
+    "version": "5.1.1",
+    "hash": "sha256-HcMlMlZHgDE+hzyn41cLdq7eNibl+ZCWTge8jtbIkig="
   },
   {
     "pname": "Serilog.Extensions.Hosting",
-    "version": "10.0.0",
-    "hash": "sha256-zFQMZkAPqg+j2ZI0oBN07hO+9MFiyy5YECRbz7msxeU="
+    "version": "11.0.1",
+    "hash": "sha256-TgSGLrxAPBc+HsYFKKs/N48p3b0R6o7qSc0gfrasuE8="
   },
   {
     "pname": "Serilog.Extensions.Logging",
-    "version": "10.0.0",
-    "hash": "sha256-MgfWK/SJWUPxPzrnCUnxn6Sy+SBVmP3dYd60uy80NdE="
+    "version": "11.0.1",
+    "hash": "sha256-mHTRhMib6n1ceZDUyA1WG/xhNEeXkFyQkcKTPSTSIoA="
   },
   {
     "pname": "Serilog.Formatting.Compact",
-    "version": "3.0.0",
-    "hash": "sha256-nejEYqJEMG9P2iFZvbsCUPr5LZRtxbdUTLCI9N71jHY="
+    "version": "3.1.0",
+    "hash": "sha256-CtgWnyQuZBMrWobZjs4a+YXM+Wk883Ex0df+x1U8ZfU="
   },
   {
     "pname": "Serilog.Settings.Configuration",
-    "version": "10.0.0",
-    "hash": "sha256-WJK+wR7XPGAtD+vO+pjF5mn4qy8tO5uWIqHhovL0lAs="
+    "version": "11.0.1",
+    "hash": "sha256-4ua6f3KpKfnUhEFN827u6UDg7UpxgRnwvAMVWdHdxss="
   },
   {
     "pname": "Serilog.Sinks.Console",
-    "version": "6.1.1",
-    "hash": "sha256-CfIg4Us4kSMQAn6rU2rsAeE22g6MpFiZdhoZWySpZeY="
+    "version": "6.1.2",
+    "hash": "sha256-QtfqyMogfT8fF4qFNZk3BP8wTqps181WmRlz4G1joR4="
   },
   {
     "pname": "Serilog.Sinks.Debug",
-    "version": "3.0.0",
-    "hash": "sha256-7/LmoRF1rUDFhJ47bTRQQFRgSHnZDO8484r3sCGqYvE="
+    "version": "3.0.1",
+    "hash": "sha256-vr+G5D13OmaFKsUgqxjCNj8wsHcfiDJ1JG1MnbSiXyo="
   },
   {
     "pname": "Serilog.Sinks.File",
     "version": "7.0.0",
     "hash": "sha256-LxZYUoUPkCjIIVarJilnXnqQiMrFNJtoRilmzTNtUjo="
+  },
+  {
+    "pname": "System.Diagnostics.DiagnosticSource",
+    "version": "11.0.0",
+    "hash": "sha256-FuaU6DqW2p4n4VA4sQwKN6h2BUMyh8tGT8TR+eRZdkc="
+  },
+  {
+    "pname": "System.IO.Pipelines",
+    "version": "11.0.0",
+    "hash": "sha256-RDfyf6WjPb7p48eWMEabui+Wy54gDa5nBljDD4/NqUE="
+  },
+  {
+    "pname": "System.Text.Encodings.Web",
+    "version": "11.0.0",
+    "hash": "sha256-FYVZBByV2Yb2jgmuYXkdxWFeFEU/uTgKBu1jjnmH4VE="
+  },
+  {
+    "pname": "System.Text.Json",
+    "version": "11.0.0",
+    "hash": "sha256-A/XJFdUNDZYBNUw+Up5AllWBhmB1u73fdWtBZIQqCA0="
   },
   {
     "pname": "Tailwind.Extensions.AspNetCore",
@@ -87,7 +167,7 @@
   },
   {
     "pname": "ThrottleDebounce",
-    "version": "2.0.2",
-    "hash": "sha256-1af44f18klFohH2vL23mbTQqCfDgF31svr4uy4GdJrY="
+    "version": "3.0.0",
+    "hash": "sha256-Wcv2lY6vxwemXIucwtXUbhKDLM9KHWAbqmimIiObMU4="
   }
 ]
